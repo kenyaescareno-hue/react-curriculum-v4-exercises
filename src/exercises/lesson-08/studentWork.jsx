@@ -1,7 +1,7 @@
-//Lesson-08 Advanced Hooks: useCallback and useMemo, Optimizing a React App
-//Exercise: Book Library Dashboard Performance Optimization
+// Lesson-08 Advanced Hooks: useCallback and useMemo, Optimizing a React App
+// Exercise: Book Library Dashboard Performance Optimization
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { bookData, getAllGenres, filterBooksByGenre } from './bookData.js';
 import {
   useRenderCounter,
@@ -11,7 +11,6 @@ import BookStats from './BookStats.jsx';
 import BookList from './BookList.jsx';
 import styles from './StudentWork.module.css';
 
-// Main Dashboard Component - Contains performance issues to be optimized
 export default function StudentWork() {
   const { count } = useRenderCounter('BookDashboard');
 
@@ -22,21 +21,19 @@ export default function StudentWork() {
 
   const allGenres = getAllGenres();
 
-  // TODO #1: Optimize this search handler with useCallback
-  // This function is recreated on every render, causing BookCard re-renders
-  const handleSearch = (e) => {
+  // TODO #1: Stabilize search handler with useCallback
+  const handleSearch = useCallback((e) => {
     setSearchTerm(e.target.value);
-  };
+  }, []);
 
-  // TODO #2: Optimize this favorite toggle handler with useCallback
-  // This function is recreated on every render, causing BookCard re-renders
-  const handleToggleFavorite = (bookId) => {
+  // TODO #2: Stabilize favorite toggle handler with useCallback
+  const handleToggleFavorite = useCallback((bookId) => {
     setFavorites((prev) =>
       prev.includes(bookId)
         ? prev.filter((id) => id !== bookId)
         : [...prev, bookId]
     );
-  };
+  }, []);
 
   const handleGenreToggle = (genre) => {
     setSelectedGenres((prev) =>
@@ -64,7 +61,7 @@ export default function StudentWork() {
       <h1 className={styles.title}>📚 Professional Book Library Dashboard</h1>
 
       <div className={styles.performanceNotice}>
-        <h3>⚠️ Performance Notice</h3>
+        <h3>⚠ Performance Notice</h3>
         <p>
           This dashboard has performance issues! Watch the render counters on
           the top-right of the component as you interact with the interface.
@@ -93,7 +90,7 @@ export default function StudentWork() {
                 height: 'fit-content',
               }}
             >
-              <h3>❤️ Your Favorites ({favorites.length})</h3>
+              <h3>❤ Your Favorites ({favorites.length})</h3>
               <div
                 style={{
                   display: 'flex',
@@ -154,7 +151,7 @@ export default function StudentWork() {
             </div>
           ) : (
             <div className={styles.favoritesEmpty}>
-              <h3>❤️ Your Favorites</h3>
+              <h3>❤ Your Favorites</h3>
               <p>Add books to your favorites to see them here!</p>
             </div>
           )}

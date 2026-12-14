@@ -1,12 +1,10 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 export default function Home({ products }) {
   return (
     <section>
       <h2>Home</h2>
-      <p>
-        Click a product to navigate to <code>/products/id</code>.
-      </p>
+      <p>Click a product to navigate to its details page.</p>
 
       <div
         style={{
@@ -25,18 +23,19 @@ export default function Home({ products }) {
               background: '#fff',
             }}
           >
-            <img
-              src={p.previewImage}
-              alt={p.name}
-              style={{
-                width: '100%',
-                height: 120,
-                objectFit: 'cover',
-                borderRadius: 8,
-              }}
-            />
-
-            <h3 style={{ margin: '10px 0 4px' }}>{p.name}</h3>
+            <Link to={`/lessons/lesson-10/products/${p.id}`}>
+              <img
+                src={p.previewImage}
+                alt={p.name}
+                style={{
+                  width: '100%',
+                  height: 120,
+                  objectFit: 'cover',
+                  borderRadius: 8,
+                }}
+              />
+              <h3 style={{ margin: '10px 0 4px' }}>{p.name}</h3>
+            </Link>
 
             <p style={{ margin: 0 }}>
               <strong>${p.price.toFixed(2)}</strong>
